@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Rooms - Palisades BnB</title>
+    <link rel="stylesheet" href="Styles/header.css">
+    <style>
+        /* BOOKING PAGE SPECIFIC STYLES */
+        .booking-content {
+            padding: 100px 0 50px;
+            min-height: 70vh;
+        }
+        
+        .page-title {
+            color: #333;
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .search-details-card {
+            background: #f8f8f8;
+            padding: 25px;
+            border-radius: 5px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .search-details-card h3 {
+            color: #555;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 3px;
+        }
+        
+        .detail-label {
+            display: block;
+            color: #777;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            display: block;
+            color: #333;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .room-image {
+            height: 220px;
+            background: #e0e0e0;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .room-content {
+            padding: 20px;
+        }
+        
+        .room-content h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        
+        .room-content p {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .room-price {
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+        
+        .book-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: 0.3s ease;
+        }
+        
+        .book-btn:hover {
+            background: #555;
+        }
+        
+        .back-link-container {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        .back-link {
+            color: #555;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            padding: 10px 25px;
+            border: 1px solid #ddd;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #333;
+            border-color: #aaa;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER (Same as homepage) -->
+  
+    <header class="main-header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#home">
+                    <img src="images/logo.png.jpeg" alt="Palisades Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Palisades</h1>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#spaces">THE SPACES</a></li>
+                <li><a href="#amenities">AMENITIES</a></li>
+                <li><a href="#serene">SERENE</a></li>
+                <li><a href="#connect">CONNECT</a></li>
+            </ul>
+            <a href="#booking" class="btn-book">BOOK NOW</a>
+        </nav>
+    </div>
+</header>
+
+    <!-- MAIN BOOKING CONTENT -->
+    <main class="booking-content">
+        <div class="container">
+            <!-- SEARCH SUMMARY -->
+            <section class="search-summary">
+                <h1 class="page-title">Available Rooms</h1>
+                <div class="search-details-card">
+                    <h3>Your Search Details</h3>
+                    <div class="details-grid" id="searchDetails">
+                        <div class="detail-item">
+                            <span class="detail-label">Check-in:</span>
+                            <span class="detail-value" id="checkinValue">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Check-out:</span>
+                            <span class="detail-value" id="checkoutValue">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Guests:</span>
+                            <span class="detail-value" id="guestsValue">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROOMS SECTION -->
+            <section class="rooms-section">
+                <h2 class="section-title">Select Your Room</h2>
+                <div class="rooms-grid" id="roomsGrid">
+                    <!-- Rooms will be added by JavaScript -->
+                    <div class="room-card">
+                        <div class="room-image"></div>
+                        <div class="room-content">
+                            <h3>Loading rooms...</h3>
+                            <p>Please wait while we fetch available rooms.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- BACK LINK -->
+            <div class="back-link-container">
+                <a href="index.html" class="back-link">
+                    ← Return to Home
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Display search details from URL
+        function displaySearchDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const checkin = urlParams.get('checkin');
+            const checkout = urlParams.get('checkout');
+            const guests = urlParams.get('guests');
+            
+            if (checkin) {
+                document.getElementById('checkinValue').textContent = formatDate(checkin);
+            }
+            if (checkout) {
+                document.getElementById('checkoutValue').textContent = formatDate(checkout);
+            }
+            if (guests) {
+                document.getElementById('guestsValue').textContent = guests + (guests === '1' ? ' Guest' : ' Guests');
+            }
+        }
+        
+        // Format date as dd/mm/yyyy
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB');
+        }
+        
+        // Sample room data
+        const rooms = [
+            {
+                name: "Studio",
+                price: 2000,
+                guests: 2,
+                image: "images/studio.jpeg",
+                description: "Spacious equiped with electronics and stable wifi."
+            },
+            {
+                name: "1 bedroom", 
+                price: 3000,
+                guests: 2,
+                image: "images/1 bedroom.jpeg",
+                description: "Luxurious with comfartable bed perfect for couples"
+            },
+            {
+                name: "Bedsitter",
+                price: 2000,
+                guests: 1,
+                image: "images/bedsitter.jpeg",
+                description: "Cozy studio in the heart of the town."
+            }
+        ];
+        
+        // Display available rooms
+        function displayRooms() {
+            const roomsGrid = document.getElementById('roomsGrid');
+            const urlParams = new URLSearchParams(window.location.search);
+            const requestedGuests = parseInt(urlParams.get('guests')) || 2;
+            
+            // Clear loading message
+            roomsGrid.innerHTML = '';
+            
+            // Filter rooms that can accommodate the guests
+            const availableRooms = rooms.filter(room => room.guests >= requestedGuests);
+            
+            if (availableRooms.length === 0) {
+                roomsGrid.innerHTML = `
+                    <div class="room-card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <h3>No rooms available</h3>
+                        <p>No rooms available for ${requestedGuests} guests on your selected dates.</p>
+                        <p><a href="index.html">Try different dates or guest count</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Display each room
+            availableRooms.forEach(room => {
+                const roomElement = document.createElement('div');
+                roomElement.className = 'room-card';
+                roomElement.innerHTML = `
+                    <div class="room-image" style="background-image: url('${room.image}')"></div>
+                    <div class="room-content">
+                        <h3>${room.name}</h3>
+                        <p>${room.description}</p>
+                        <p><strong>Max guests:</strong> ${room.guests}</p>
+                       <div class="room-price">KES ${room.price.toLocaleString()} per night</div>
+                        <button class="book-btn" onclick="bookRoom('${room.name}', ${room.price})">Book Now</button>
+                    </div>
+                `;
+                roomsGrid.appendChild(roomElement);
+            });
+        }
+        
+        // Book room function
+        function bookRoom(roomName, roomPrice) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const checkin = urlParams.get('checkin');
+            const checkout = urlParams.get('checkout');
+            const guests = urlParams.get('guests');
+            
+            alert(`Booking ${roomName} for KES ${roomPrice.toLocaleString()}/night\n\nCheck-in: ${formatDate(checkin)}\nCheck-out: ${formatDate(checkout)}\nGuests: ${guests}\n\nIn a real system, this would proceed to payment.`);
+        }
+        
+        // Initialize page when loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            displaySearchDetails();
+            displayRooms();
+        });
+
+        // Add this to your booking.html
+document.querySelectorAll('.book-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        // Save booking details before payment
+        const urlParams = new URLSearchParams(window.location.search);
+        localStorage.setItem('palisades_checkin', urlParams.get('checkin'));
+        localStorage.setItem('palisades_checkout', urlParams.get('checkout'));
+        localStorage.setItem('palisades_guests', urlParams.get('guests'));
+    });
+});
+    </script>
+    
+    <!-- Link to your existing JavaScript for mobile menu -->
+    <script src="script.js"></script>
+</body>
+</html>

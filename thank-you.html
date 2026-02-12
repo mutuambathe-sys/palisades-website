@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - Palisades</title>
+    <link rel="stylesheet" href="Styles/footer.css">
+   <link rel="stylesheet" href="Styles/header.css">
+
+    <style>
+        /* THANK YOU PAGE STYLES */
+        .thank-you-section {
+            padding: 150px 0 100px;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: #f9f9f9;
+        }
+        
+        .thank-you-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            color: #28a745;
+            margin-bottom: 30px;
+        }
+        
+        .thank-you-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #222;
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-message {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .booking-details {
+            background: #f8f8f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .booking-details h3 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #222;
+            font-weight: 600;
+        }
+        
+        .btn-home {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition:  0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-home:hover {
+            background: #444;
+        }
+        
+        .payment-status {
+            color: #28a745;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .thank-you-container {
+                padding: 40px 20px;
+                margin: 0 20px;
+            }
+            
+            .thank-you-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#home">
+                    <img src="images/logo.png.jpeg" alt="Palisades Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Palisades</h1>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#spaces">THE SPACES</a></li>
+                <li><a href="#amenities">AMENITIES</a></li>
+                <li><a href="#serene">SERENE</a></li>
+                <li><a href="#connect">CONNECT</a></li>
+            </ul>
+            <a href="#booking" class="btn-book">BOOK NOW</a>
+        </nav>
+    </div>
+</header>
+ <!-- HEADER (copy the exact same header from your index.html) -->
+   
+
+    <!-- THANK YOU CONTENT -->
+    <section class="thank-you-section">
+        <div class="container">
+            <div class="thank-you-container">
+                <div class="success-icon">✅</div>
+                <h1 class="thank-you-title">Thank You!</h1>
+                <div class="payment-status">✓ Payment Successful</div>
+                <p class="thank-you-message">
+                    Your booking has been confirmed. A confirmation email has been sent to your inbox with all the details of your stay.
+                </p>
+                
+                <div class="booking-details" id="bookingDetails">
+                    <h3>📋 Booking Summary</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Booking Reference:</span>
+                        <span class="detail-value" id="bookingRef">PAL-<?php echo strtoupper(uniqid()); ?></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Property:</span>
+                        <span class="detail-value">Palisades</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Check-in:</span>
+                        <span class="detail-value" id="checkinDate">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Check-out:</span>
+                        <span class="detail-value" id="checkoutDate">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Guests:</span>
+                        <span class="detail-value" id="guestCount">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Total Paid:</span>
+                        <span class="detail-value" id="totalPaid">KES 22,000</span>
+                    </div>
+                </div>
+                
+                <a href="index.html" class="btn-home">← Return to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (copy the exact same footer from your index.html) -->
+    <footer class="footer">
+      
+    <div class="container">
+        <!-- Main Footer Content -->
+        <div class="footer-grid">
+            <!-- Column 1: Brand Info -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/logo.png.jpeg" alt="Palisades Logo">
+                    <h3>Palisades</h3>
+                </div>
+                <p class="footer-about">
+                    Experience luxury and tranquility at Palisades. Your elevated home away from home in the heart of Kenya.
+                </p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="WhatsApp">📱</a>
+                </div>
+            </div>
+            
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#spaces">THE SPACES</a></li>
+                    <li><a href="#amenities">AMENITIES</a></li>
+                    <li><a href="#serene">SERENE</a></li>
+                    <li><a href="#connect">CONNECT</a></li>
+                    <li><a href="#booking">BOOK NOW</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li>📍 JH47+QWX, Voi</li>
+                    <li>📞 +254 723 921 321</li>
+                    <li>✉️ winniemutuah5@gmail.com</li>
+                    <li>🕒 Open 24/7</li>
+                </ul>
+            </div>
+            
+            <!-- Column 4: Newsletter -->
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <p class="newsletter-text">Subscribe to our newsletter for special offers and updates.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Copyright Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Palisades. All rights reserved. | Designed with ❤️ in Kenya</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+<!-- Paste your entire footer here -->
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Get transaction details from URL parameters (Flutterwave sends them)
+        function getPaymentDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Flutterwave sends these parameters
+            const txRef = urlParams.get('tx_ref');
+            const transactionId = urlParams.get('transaction_id');
+            const amount = urlParams.get('amount');
+            const currency = urlParams.get('currency');
+            
+            // Generate a booking reference
+            if (txRef) {
+                document.getElementById('bookingRef').textContent = txRef.toUpperCase();
+            }
+            
+            // Get booking details from localStorage (you'll need to save them)
+            const checkin = localStorage.getItem('palisades_checkin');
+            const checkout = localStorage.getItem('palisades_checkout');
+            const guests = localStorage.getItem('palisades_guests');
+            
+            if (checkin) {
+                document.getElementById('checkinDate').textContent = formatDate(checkin);
+            }
+            if (checkout) {
+                document.getElementById('checkoutDate').textContent = formatDate(checkout);
+            }
+            if (guests) {
+                document.getElementById('guestCount').textContent = guests + (guests === '1' ? ' Guest' : ' Guests');
+            }
+            
+            // Show amount paid
+            if (amount && currency) {
+                document.getElementById('totalPaid').textContent = `${currency} ${parseInt(amount).toLocaleString()}`;
+            }
+        }
+        
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB');
+        }
+        
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', getPaymentDetails);
+    </script>
+</body>
+</html>

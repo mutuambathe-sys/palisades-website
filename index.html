@@ -1,0 +1,462 @@
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <title>Palisades Homes</title>
+      <link rel="stylesheet" href="Styles/header.css">
+      <link rel="stylesheet" href="Styles/hero.css">
+      <link rel="stylesheet" href="Styles/booking.css">
+	 <link rel="stylesheet" href="Styles/spaces.css">
+    <link rel="stylesheet" href="Styles/amenities.css">
+    <link rel="stylesheet" href="Styles/serene.css">
+    <link rel="stylesheet" href="Styles/connect.css">
+     <link rel="stylesheet" href="Styles/footer.css">
+
+
+
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    </head>
+    
+    <body>
+      <section class="hero" id="home">
+ <img src="Images/background png.jpeg" alt="Background" class="hero-background">
+   
+<header class="main-header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#home">
+                    <img src="images/logo.png.jpeg" alt="Palisades Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Palisades</h1>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#spaces">THE SPACES</a></li>
+                <li><a href="#amenities">AMENITIES</a></li>
+                <li><a href="#serene">SERENE</a></li>
+                <li><a href="#connect">CONNECT</a></li>
+            </ul>
+    <form method="POST" action="https://checkout.flutterwave.com/v3/hosted/pay">
+    <!-- Your Flutterwave Public Key (get from dashboard) -->
+    <input type="hidden" name="public_key" value="FLWPUBK_TEST-af793db0e596e62624c77e1d2749b3fe-X" />
+    
+    <!-- Unique transaction reference (generate dynamically) -->
+    <input type="hidden" name="tx_ref" value="palisades-<?php echo time(); ?>" />
+    
+    <!-- Payment Amount in KES -->
+    <input type="hidden" name="amount" value="3000" />
+    
+    <!-- Currency -->
+    <input type="hidden" name="currency" value="KES" />
+    
+    <!-- Payment Options (M-Pesa + Card) -->
+    <input type="hidden" name="payment_options" value="card,mpesa" />
+    
+    <!-- Where to send customer after payment -->
+    <input type="hidden" name="redirect_url" value="https://yourwebsite.com/thank-you.html" />
+    
+    <!-- Customer Info (you can make these dynamic) -->
+    <input type="hidden" name="customer[name]" value="Guest Customer" />
+    <input type="hidden" name="customer[email]" value="winniemutuah5@gmail.com" />
+    
+    <!-- Your Branding -->
+    <input type="hidden" name="customizations[title]" value="Palisades Booking" />
+    <input type="hidden" name="customizations[description]" value="Payment for your stay" />
+    <input type="hidden" name="customizations[logo]" value="https://yourwebsite.com/images/logo.png.jpeg" />
+    
+    <!-- SUBMIT BUTTON - This is your BOOK NOW button -->
+    <button type="submit" class="btn-book">
+        BOOK NOW
+    </button>
+</form>
+        </nav>
+    </div>
+</header>
+<section class="hero-main">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Palisades</h1> 
+            <p class="hero-subtitle">Your Elevated Home</p>
+        </div>
+    </div>
+<form class="booking-form" id="bookingForm">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="checkIn">Check in</label>
+            <input type="date" id="checkIn" name="checkIn" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="checkOut">Check out</label>
+            <input type="date" id="checkOut" name="checkOut" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="guests">Guests</label>
+            <select id="guests" name="guests" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <button type="submit" class="search-button">Search</button>
+        </div>
+    </div>
+</form>
+			</section>
+
+  <div class="container">
+        <!-- SECTION HEADER -->
+        <div class="section-header">
+            <h2>THE SPACES</h2>
+            <p>Experience comfort and elegance in our thoughtfully designed accommodations. Each space is uniquely curated for your perfect stay.</p>
+        </div>
+        
+        <!-- GRID -->
+        <div class="grid">
+            <!-- CARD 1 -->
+            <div class="card">
+                <div class="card-image" style="background-image: url('Images/1\ bedroom.jpeg');">
+                    <div class="image-overlay">KES 3,000</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">1 bedroom</h3>
+                    <p class="card-description">Spacious suite with garden view, king-size bed, perfect for a couple gateway.</p>
+                    <div class="card-features">
+                        <span class="feature">2 Guests</span>
+                        <span class="feature">1 Bedroom</span>
+                        <span class="feature">Private Balcony</span>
+                    </div>
+                    <a href="#" class="button">View Details</a>
+                </div>
+            </div>
+            
+            <!-- CARD 2 -->
+            <div class="card">
+                <div class="card-image" style="background-image: url('Images/studio.jpeg');">
+                    <div class="image-overlay">KES 2,000</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Studio</h3>
+                    <p class="card-description">Comfortable room with elegant décor, perfect for relaxing after a long day and  peaceful retreat</p>
+                    <div class="card-features">
+                        <span class="feature">2 Guests</span>
+                        <span class="feature">Studio</span>
+                        <span class="feature">Garden View</span>
+                    </div>
+                    <a href="#" class="button">View Details</a>
+                </div>
+            </div>
+            
+            <!-- CARD 3 -->
+            <div class="card">
+                <div class="card-image" style="background-image: url('Images/bedsitter.jpeg');">
+                    <div class="image-overlay">KES 2,000</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Bed sitter</h3>
+                    <p class="card-description">Studio  with kitchenette, ideal for oneself.Includes stable wifi and equipped electronics.</p>
+                    <div class="card-features">
+                        <span class="feature">1 Guest</span>
+                        <span class="feature">bedsitter</span>
+                        <span class="feature">Kitchenette</span>
+                    </div>
+                    <a href="#" class="button">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+       
+<!-- ===== AMENITIES SECTION ===== -->
+<section class="amenities-section" id="amenities">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">AMENITIES</h2>
+            <p class="section-subtitle">Experience luxury and comfort with our premium facilities</p>
+        </div>
+        
+        <!-- Amenities Grid - 6 Items -->
+        <div class="amenities-grid">
+            <!-- 1. Swimming Pool -->
+            <div class="amenity-card">
+                <div class="amenity-image" style="background-image: url('Images/electronics.jpeg');"></div>
+                <div class="amenity-content">
+                    <h3 class="amenity-title"> Electronics</h3>
+                    <p class="amenity-description">Unwind after a long day with our smart TV with a brand-new fridge and microwave perfect for preparing home-cooked meals.</p>
+                </div>
+            </div>
+            
+            <!-- 2. Restaurant -->
+            <div class="amenity-card">
+                <div class="amenity-image" style="background-image: url('Images/utensils.jpeg');"></div>
+                <div class="amenity-content">
+                    <h3 class="amenity-title">utensils</h3>
+                    <p class="amenity-description">Enjoy the convenience of a fully equipped modern kitchen with enough items to minimize the need for immediate cleaning between meals</p>
+                </div>
+            </div>
+            
+            <!-- 3. Spa & Wellness -->
+            <div class="amenity-card">
+                <div class="amenity-image" style="background-image: url('Images/workplace.jpeg');"></div>
+                <div class="amenity-content">
+                    <h3 class="amenity-title">workspace</h3>
+                    <p class="amenity-description">A dedicated workspace featuring a spacious desk and comfartable sit perfect for remote work</p>
+                </div>
+            </div>
+            
+            <!-- 4. Fitness Center -->
+            <div class="amenity-card">
+                <div class="amenity-image" style="background-image: url('Images/equipped.jpeg');"></div>
+                <div class="amenity-content">
+                    <h3 class="amenity-title">Fully equipped</h3>
+                    <p class="amenity-description">State-of-the-art equipment with personal house utilities available</p>
+                </div>
+            </div>
+            
+            <!-- 5. Free Parking -->
+            <div class="amenity-card">
+                <div class="amenity-image" style="background-image: url('Images/parking.jpeg');"></div>
+                <div class="amenity-content">
+                    <h3 class="amenity-title">Free Parking</h3>
+                    <p class="amenity-description">Secure, complimentary parking with 24/7 surveillance</p>
+                </div>
+            </div>
+            
+            <!-- 6. High-Speed WiFi -->
+            <div class="amenity-card">
+                <div class="amenity-image" style="background-image: url('Images/wifi.jpeg');"></div>
+                <div class="amenity-content">
+                    <h3 class="amenity-title">High-Speed WiFi</h3>
+                    <p class="amenity-description">Complimentary fiber optic internet throughout the property</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== SERENE SECTION ===== -->
+<section class="serene-section" id="serene">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">SERENE</h2>
+            <p class="section-subtitle">Find your peace in the heart of nature</p>
+        </div>
+        
+        <!-- Serene Content Grid -->
+        <div class="serene-grid">
+            <!-- Left Side - Large Feature Image -->
+            <div class="serene-feature">
+                <div class="serene-image" style="background-image: url('Images/serene.jpeg');">
+                    <div class="serene-overlay">
+                        <h3 class="serene-feature-title">Where Nature Meets Luxury</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Features Grid -->
+            <div class="serene-features-grid">
+                <!-- Feature 1 -->
+                <div class="serene-feature-card">
+                    <div class="serene-icon">🌅</div>
+                    <h4 class="serene-feature-heading">Sunrise Views</h4>
+                    <p class="serene-feature-text">Wake up to breathtaking sunrises over the lush landscapes from your private balcony.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="serene-feature-card">
+                    <div class="serene-icon">🌿</div>
+                    <h4 class="serene-feature-heading">Garden Sanctuary</h4>
+                    <p class="serene-feature-text">Stroll through our meticulously maintained gardens filled with native plants and flowers.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="serene-feature-card">
+                    <div class="serene-icon">🕊️</div>
+                    <h4 class="serene-feature-heading">Peaceful Atmosphere</h4>
+                    <p class="serene-feature-text">Escape the noise and find tranquility in our quiet, secluded property.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="serene-feature-card">
+                    <div class="serene-icon">🌙</div>
+                    <h4 class="serene-feature-heading">Stargazing Nights</h4>
+                    <p class="serene-feature-text">Clear night skies perfect for stargazing from our observation deck.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONNECT SECTION ===== -->
+<section class="connect-section" id="connect">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">CONNECT</h2>
+            <p class="section-subtitle">Get in touch with us. We'd love to hear from you.</p>
+        </div>
+        
+        <!-- Connect Grid - Left: Contact Info | Right: Form -->
+        <div class="connect-grid">
+            <!-- Left Side - Contact Information -->
+            <div class="connect-info">
+                <div class="connect-welcome">
+                    <h3 class="connect-welcome-title">We're here for you</h3>
+                    <p class="connect-welcome-text">Whether you have a question about bookings, need assistance with your stay, or just want to say hello, our team is ready to help.</p>
+                </div>
+                
+                <!-- Contact Details -->
+                <div class="contact-details">
+                    <!-- Phone -->
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h4>Call Us</h4>
+                            <p>+254 723 921 321</p>
+                            <span>Available 24/7</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h4>Email Us</h4>
+                            <p>winniemutuah5@gmail.com</p>
+                            <span>We reply within 24 hours</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>Visit Us</h4>
+                            <p>Maungu Plaza, Voi</p>
+                            <span>JH47+QWX, Voi</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Media Links -->
+                <div class="social-links">
+                    <h4 class="social-title">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-icon" aria-label="WhatsApp">📱</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Contact Form -->
+            <div class="connect-form-container">
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/maqdqvpd" method="POST">
+                    <h3 class="form-title">Send us a message</h3>
+                    
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <input type="text"  name="name" placeholder="Your name" required>
+                    </div>
+                    
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <input type="email"  name="email" placeholder="Your email" required>
+                    </div>
+                    
+                    <!-- Subject Input -->
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Subject">
+                    </div>
+                    
+                    <!-- Message Textarea -->
+                    <div class="form-group">
+                        <textarea  name="message" rows="5" placeholder="Your message..." required></textarea>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+   <!-- ===== FOOTER SECTION ===== -->
+<footer class="footer">
+    <div class="container">
+        <!-- Main Footer Content -->
+        <div class="footer-grid">
+            <!-- Column 1: Brand Info -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/logo.png.jpeg" alt="Palisades Logo">
+                    <h3>Palisades</h3>
+                </div>
+                <p class="footer-about">
+                    Experience luxury and tranquility at Palisades. Your elevated home away from home in the heart of Kenya.
+                </p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="WhatsApp">📱</a>
+                </div>
+            </div>
+            
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#spaces">THE SPACES</a></li>
+                    <li><a href="#amenities">AMENITIES</a></li>
+                    <li><a href="#serene">SERENE</a></li>
+                    <li><a href="#connect">CONNECT</a></li>
+                    <li><a href="#booking">BOOK NOW</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li>📍 JH47+QWX, Voi</li>
+                    <li>📞 +254 723 921 321</li>
+                    <li>✉️ winniemutuah5@gmail.com</li>
+                    <li>🕒 Open 24/7</li>
+                </ul>
+            </div>
+            
+            <!-- Column 4: Newsletter -->
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <p class="newsletter-text">Subscribe to our newsletter for special offers and updates.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Copyright Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Palisades. All rights reserved. | Designed with ❤️ in Kenya</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+  </html>
